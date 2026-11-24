@@ -22,6 +22,14 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
+        $this->call(CategorySeeder::class);
+
+        if (app()->environment('local')) {
+            $this->call(ProductSeeder::class);
+            User::factory()->staff()->count(2)->create();
+            User::factory()->count(10)->create();
+        }
+
 
         $email = env('SEED_ADMIN_EMAIL');
         $password = env('SEED_ADMIN_PASSWORD');
